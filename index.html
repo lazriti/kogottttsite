@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>By Adylova Aika — Студия красоты и маникюра в Рассказовке | Анны Ахматовой, 11к1</title>
+  <meta name="description" content="Студия красоты By Adylova Aika в Москве (м. Рассказовка, ул. Анны Ахматовой, 11к1, подъезд 7). Маникюр, наращивание, оформление бровей и ресниц, LPG-массаж. Рейтинг 5.0 на Яндекс Картах. Pet-friendly." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#FAF7F4',
+              soft: '#F4EFEA',
+              card: '#FFFFFF',
+              ink: '#1F1C1A',
+              muted: '#6E6660',
+              accent: '#C48F7A',
+              accentDark: '#9E6B58',
+              accentLight: '#F6EBE6',
+              border: '#EAE2DA',
+              gold: '#D4A86A',
+            }
+          },
+          boxShadow: {
+            'aesthetic': '0 14px 40px -12px rgba(31, 28, 26, 0.08)',
+            'subtle': '0 4px 20px -4px rgba(31, 28, 26, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Кастомный скроллбар в палитре студии */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9CEC4;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C48F7A;
+    }
+
+    /* Плавное появление вкладок прайса */
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabFade 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-studio-bg text-studio-ink font-sans antialiased selection:bg-studio-accent selection:text-white overflow-x-hidden">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-studio-bg/90 backdrop-blur-md border-b border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Логотип -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-studio-accentLight border border-studio-accent/30 flex items-center justify-center text-studio-accentDark font-serif text-xl sm:text-2xl font-bold group-hover:bg-studio-accent group-hover:text-white transition-all">
+            A
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-studio-ink block leading-none">
+              By Adylova Aika
+            </span>
+            <span class="text-[10px] sm:text-xs text-studio-muted tracking-wider uppercase block mt-1">
+              Nails · Brows · LPG · Рассказовка
+            </span>
+          </div>
+        </a>
+
+        <!-- Десктоп навигация -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-studio-muted">
+          <a href="#price" class="hover:text-studio-accentDark transition-colors">Услуги и прайс</a>
+          <a href="#advantages" class="hover:text-studio-accentDark transition-colors">Преимущества</a>
+          <a href="#atmosphere" class="hover:text-studio-accentDark transition-colors">Атмосфера</a>
+          <a href="#contacts" class="hover:text-studio-accentDark transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Контакты и CTA (Десктоп) -->
+        <div class="hidden md:flex items-center gap-4">
+          <div class="text-right">
+            <a href="tel:+79015541326" class="text-sm font-bold text-studio-ink hover:text-studio-accentDark transition-colors block">
+              +7 (901) 554-13-26
+            </a>
+            <span class="text-[11px] text-studio-muted block">Ежедневно 10:00 – 22:00</span>
+          </div>
+
+          <button onclick="openBookingModal()"
+                  class="inline-flex items-center gap-2 bg-studio-accentDark hover:bg-studio-ink text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-subtle transition-all active:scale-95">
+            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            <span>Записаться</span>
+          </button>
+        </div>
+
+        <!-- Мобильные кнопки в шапке -->
+        <div class="flex items-center gap-2 md:hidden">
+          <a href="tel:+79015541326" aria-label="Позвонить" class="p-2.5 rounded-xl bg-white border border-studio-border text-studio-ink">
+            <i data-lucide="phone" class="w-4 h-4 text-studio-accentDark"></i>
+          </a>
+          <button onclick="openBookingModal()" class="bg-studio-accentDark text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl">
+            Записаться
+          </button>
+          <button id="mobile-menu-btn" aria-label="Меню" class="p-2.5 rounded-xl bg-white border border-studio-border text-studio-ink">
+            <i data-lucide="menu" class="w-5 h-5" id="menu-open-icon"></i>
+            <i data-lucide="x" class="w-5 h-5 hidden" id="menu-close-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-studio-border px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#price" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium text-studio-ink hover:bg-studio-bg">Услуги и прайс</a>
+      <a href="#advantages" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium text-studio-ink hover:bg-studio-bg">Почему выбирают нас</a>
+      <a href="#atmosphere" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium text-studio-ink hover:bg-studio-bg">Атмосфера и стерильность</a>
+      <a href="#contacts" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium text-studio-ink hover:bg-studio-bg">Адрес и карта</a>
+      <div class="pt-3 border-t border-studio-border flex flex-col gap-2.5">
+        <div class="px-3 flex items-center justify-between text-xs text-studio-muted">
+          <span>ул. Анны Ахматовой, 11к1, подъезд 7</span>
+          <span class="font-semibold text-studio-ink">10:00 – 22:00</span>
+        </div>
+        <a href="tel:+79015541326" class="text-center font-bold text-base text-studio-ink py-1">+7 (901) 554-13-26</a>
+        <button onclick="openBookingModal()" class="w-full bg-studio-accentDark text-white font-semibold text-sm py-3.5 rounded-xl">
+          Записаться онлайн
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO-ЭКРАН ==================== -->
+  <section class="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Левая колонка: Текст и бейджи -->
+        <div class="lg:col-span-7">
+          <!-- Бейджи Яндекс Карт и Pet-friendly -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-studio-border shadow-subtle">
+              <span class="text-amber-500 font-bold text-sm">★ 5.0</span>
+              <span class="text-studio-border">·</span>
+              <span class="text-xs sm:text-sm font-medium text-studio-ink">385+ оценок на Яндекс Картах</span>
+              <span class="hidden sm:inline text-studio-border">·</span>
+              <span class="hidden sm:inline text-xs font-semibold text-studio-accentDark">м. Рассказовка</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-studio-accentLight border border-studio-accent/25 text-xs sm:text-sm font-semibold text-studio-accentDark">
+              <span>🐾 Pet-friendly студия</span>
+            </div>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold text-studio-ink leading-[1.08] mb-5">
+            Идеальный маникюр, брови и уход за телом в <span class="italic text-studio-accentDark">5 минутах от метро Рассказовка</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-studio-muted leading-relaxed mb-8 max-w-2xl">
+            Авторский подход, безупречная стерильность по СанПиН, бережное отношение к вашим ногтям и уютная атмосфера на <span class="text-studio-ink font-semibold">ул. Анны Ахматовой, 11к1 (подъезд 7)</span>.
+          </p>
+
+          <!-- Кнопки действий -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+            <button onclick="openBookingModal()"
+                    class="inline-flex items-center justify-center gap-2.5 bg-studio-accentDark hover:bg-studio-ink text-white font-semibold text-base px-8 py-4 rounded-2xl shadow-aesthetic transition-all hover:-translate-y-0.5">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <span>Записаться онлайн</span>
+            </button>
+
+            <a href="#price"
+               class="inline-flex items-center justify-center gap-2 bg-white hover:bg-studio-soft text-studio-ink border border-studio-border font-semibold text-base px-8 py-4 rounded-2xl shadow-subtle transition-all">
+              <span>Смотреть прайс</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-studio-accentDark"></i>
+            </a>
+          </div>
+
+          <!-- Краткие факты -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-studio-border">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-studio-border text-studio-accentDark flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-studio-ink">Стерильность 100%</div>
+                <div class="text-studio-muted">Крафт-пакеты при вас</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-studio-border text-studio-accentDark flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-studio-ink">10:00 – 22:00</div>
+                <div class="text-studio-muted">Без выходных</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-studio-border text-studio-accentDark flex items-center justify-center shrink-0">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <div class="font-bold text-studio-ink">280+ отзывов</div>
+                <div class="text-studio-muted">Средняя оценка 5.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Эстетичный коллаж -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto lg:max-w-none">
+            <!-- Главное фото -->
+            <div class="rounded-[32px] bg-white p-3 border border-studio-border shadow-aesthetic">
+              <div class="relative rounded-[24px] overflow-hidden aspect-[4/5] bg-studio-soft">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85"
+                     onerror="this.src='https://placehold.co/800x1000/F4EFEA/9E6B58?text=By+Adylova+Aika'"
+                     alt="Эстетичный нюдовый маникюр в студии By Adylova Aika"
+                     class="w-full h-full object-cover" />
+
+                <!-- Нижняя плашка поверх фото -->
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-studio-border shadow-lg">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-studio-accentDark block">Популярная услуга</span>
+                      <div class="font-serif text-xl font-bold text-studio-ink">Маникюр с покрытием</div>
+                      <div class="text-xs text-studio-muted">Снятие + комби/классика + выравнивание</div>
+                    </div>
+                    <button onclick="openBookingModal('Классический женский маникюр с покрытием', '2 000 – 3 000 ₽')"
+                            class="bg-studio-accentDark hover:bg-studio-ink text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0 transition-colors">
+                      от 2 000 ₽
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Плавающая карточка-акцент -->
+            <div class="hidden sm:flex items-center gap-3 bg-white border border-studio-border px-4 py-3 rounded-2xl shadow-aesthetic absolute -top-4 -left-5">
+              <div class="w-10 h-10 rounded-full bg-studio-accentLight text-studio-accentDark flex items-center justify-center font-serif font-bold text-lg">
+                5.0
+              </div>
+              <div>
+                <div class="text-xs font-bold text-studio-ink">Выбор гостей Рассказовки</div>
+                <div class="text-[11px] text-studio-muted">Подтверждено Яндекс Картами</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ИНТЕРАКТИВНЫЙ ПРАЙС-ЛИСТ ==================== -->
+  <section id="price" class="py-16 sm:py-24 bg-white border-y border-studio-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Заголовок -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-studio-accentDark text-xs sm:text-sm font-bold uppercase tracking-widest block mb-2">Меню услуг</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-studio-ink mb-3">Услуги и актуальный прайс</h2>
+        <p class="text-sm sm:text-base text-studio-muted">
+          Честные цены без скрытых доплат. Выберите нужную процедуру — мы сразу подставим её в форму записи.
+        </p>
+      </div>
+
+      <!-- Вкладки (Табы) -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist">
+        <button type="button" data-tab="nails"
+                class="price-tab active px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-sm font-semibold bg-studio-ink text-white shadow-subtle transition-all">
+          💅 Ногтевой сервис
+        </button>
+        <button type="button" data-tab="brows"
+                class="price-tab px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-sm font-semibold bg-studio-soft text-studio-ink hover:bg-studio-accentLight border border-studio-border transition-all">
+          ✨ Брови и ресницы
+        </button>
+        <button type="button" data-tab="lpg"
+                class="price-tab px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-sm font-semibold bg-studio-soft text-studio-ink hover:bg-studio-accentLight border border-studio-border transition-all">
+          🌿 LPG-массаж и тело
+        </button>
+      </div>
+
+      <!-- Контейнер списков услуг -->
+      <div class="bg-studio-bg border border-studio-border rounded-[28px] p-4 sm:p-8 shadow-subtle">
+
+        <!-- ВКЛАДКА 1: НОГТЕВОЙ СЕРВИС -->
+        <div id="tab-nails" class="price-panel tab-animate divide-y divide-studio-border">
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Классический женский маникюр с покрытием
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Бережная обработка кутикулы, выравнивание ногтевой пластины, однотонное покрытие гель-лаком</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">2 000 – 3 000 ₽</span>
+              <button onclick="openBookingModal('Классический женский маникюр с покрытием', '2 000 – 3 000 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Наращивание ногтей (с выравниванием)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Моделирование идеальной архитектуры и желаемой длины гелем или полигелем</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">4 500 ₽</span>
+              <button onclick="openBookingModal('Наращивание ногтей (с выравниванием)', '4 500 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Коррекция нарощенных ногтей
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Обновление архитектуры, маникюр, выравнивание и покрытие</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">3 200 ₽</span>
+              <button onclick="openBookingModal('Коррекция нарощенных ногтей', '3 200 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Укрепление ногтей системой IBX
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Глубокое восстановление и защита ослабленной или тонкой ногтевой пластины</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">600 ₽</span>
+              <button onclick="openBookingModal('Укрепление ногтей системой IBX', '600 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Гелевое укрепление (доп. услуга)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Дополнительная прочность для длинных и склонных к ломкости натуральных ногтей</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">500 ₽</span>
+              <button onclick="openBookingModal('Гелевое укрепление (доп. услуга)', '500 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Акриловое укрепление (доп. услуга)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Укрепление акриловой пудрой под базу для максимальной стойкости покрытия</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">350 ₽</span>
+              <button onclick="openBookingModal('Акриловое укрепление (доп. услуга)', '350 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                SPA-уход для рук (скраб, холодный/горячий парафин)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Глубокое питание, мягкость и бархатистость кожи рук</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">500 ₽</span>
+              <button onclick="openBookingModal('SPA-уход для рук (скраб, парафин)', '500 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Втирка / Арт-дизайн
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Жемчужная втирка, френч, стемпинг, минималистичные акценты</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">100 – 500 ₽</span>
+              <button onclick="openBookingModal('Втирка / Арт-дизайн', 'от 100 до 500 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Ремонт 1 ногтя
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Восстановление трещины или сломанного уголка</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">100 ₽</span>
+              <button onclick="openBookingModal('Ремонт 1 ногтя', '100 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ВКЛАДКА 2: БРОВИ И РЕСНИЦЫ -->
+        <div id="tab-brows" class="price-panel hidden tab-animate divide-y divide-studio-border">
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Окрашивание бровей (краска / хна)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Индивидуальный подбор оттенка под цветотип и стойкое окрашивание</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">700 ₽</span>
+              <button onclick="openBookingModal('Окрашивание бровей (краска / хна)', '700 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Архитектура и коррекция бровей
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Построение симметричной формы с учетом анатомии лица (пинцет / воск)</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">800 ₽</span>
+              <button onclick="openBookingModal('Архитектура и коррекция бровей', '800 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Долговременная укладка бровей
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Мягкая фиксация непослушных волосков, ухоженный объем и форма до 1,5 месяцев</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">1 800 ₽</span>
+              <button onclick="openBookingModal('Долговременная укладка бровей', '1 800 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                Ламинирование ресниц
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Выразительный естественный изгиб, питание кератином и насыщенный цвет без туши</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">2 200 ₽</span>
+              <button onclick="openBookingModal('Ламинирование ресниц', '2 200 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ВКЛАДКА 3: LPG-МАССАЖ И ТЕЛО -->
+        <div id="tab-lpg" class="price-panel hidden tab-animate divide-y divide-studio-border">
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                LPG-массаж тела (коррекция фигуры, липолиз)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Аппаратный вакуумно-роликовый массаж для лимфодренажа, упругости кожи и уменьшения объемов</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">2 200 ₽</span>
+              <button onclick="openBookingModal('LPG-массаж тела (коррекция фигуры, липолиз)', '2 200 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink group-hover:text-studio-accentDark transition-colors">
+                LPG-массаж лица (лифтинг и тонус кожи)
+              </h3>
+              <p class="text-xs sm:text-sm text-studio-muted mt-0.5">Деликатная стимуляция выработки коллагена, снятие отечности и четкий овал лица</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-studio-ink">2 500 ₽</span>
+              <button onclick="openBookingModal('LPG-массаж лица (лифтинг и тонус кожи)', '2 500 ₽')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-studio-accentDark text-studio-ink hover:text-white border border-studio-border hover:border-studio-accentDark text-xs sm:text-sm font-semibold transition-all">
+                Выбрать
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Ссылка на их онлайн-систему записи -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+        <a href="https://by-adylova-aika.clients.site/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-sm font-semibold text-studio-accentDark hover:text-studio-ink underline underline-offset-4 transition-colors">
+          <span>Перейти в прямую онлайн-запись студии (clients.site)</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ПОЧЕМУ ВЫБИРАЮТ BY ADYLOVA AIKA ==================== -->
+  <section id="advantages" class="py-16 sm:py-24 bg-studio-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-studio-accentDark text-xs sm:text-sm font-bold uppercase tracking-widest block mb-2">Наши ценности</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-studio-ink">Почему выбирают By Adylova Aika</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Карточка 1 -->
+        <div class="bg-white border border-studio-border p-7 rounded-3xl shadow-subtle hover:shadow-aesthetic transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+            <i data-lucide="star" class="w-6 h-6 fill-amber-400"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-studio-ink mb-2">Рейтинг 5.0 на Яндексе</h3>
+          <p class="text-sm text-studio-muted leading-relaxed">
+            Более 280 реальных отзывов и 385+ оценок от жительниц Рассказовки и Переделкино Ближнего.
+          </p>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="bg-white border border-studio-border p-7 rounded-3xl shadow-subtle hover:shadow-aesthetic transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-studio-ink mb-2">100% стерильность</h3>
+          <p class="text-sm text-studio-muted leading-relaxed">
+            Медицинский автоклав, крафт-пакеты с индикаторами вскрываются строго при вас, только одноразовые расходники.
+          </p>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="bg-white border border-studio-border p-7 rounded-3xl shadow-subtle hover:shadow-aesthetic transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-studio-accentLight text-studio-accentDark flex items-center justify-center mb-5">
+            <i data-lucide="paw-print" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-studio-ink mb-2">Pet-friendly пространство</h3>
+          <p class="text-sm text-studio-muted leading-relaxed">
+            Не с кем оставить питомца? Берите хвостиков с собой — мы искренне рады гостям с собачками и кошками.
+          </p>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="bg-white border border-studio-border p-7 rounded-3xl shadow-subtle hover:shadow-aesthetic transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-studio-soft text-studio-ink flex items-center justify-center mb-5">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-studio-ink mb-2">Удобно и без спешки</h3>
+          <p class="text-sm text-studio-muted leading-relaxed">
+            Работаем ежедневно с 10:00 до 22:00 в 5–7 минутах пешком от м. Рассказовка. Угощаем ароматным кофе и чаем.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== АТМОСФЕРА И ГАЛЕРЕЯ ==================== -->
+  <section id="atmosphere" class="py-16 sm:py-24 bg-white border-t border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-studio-accentDark text-xs sm:text-sm font-bold uppercase tracking-widest block mb-2">Эстетика и забота</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-studio-ink">Атмосфера студии</h2>
+        </div>
+        <p class="text-sm text-studio-muted max-w-md">
+          Место, где можно выдохнуть после рабочего дня, доверить образ мастерам и насладиться временем для себя.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-3xl overflow-hidden bg-studio-soft border border-studio-border h-72 sm:h-80 group relative">
+          <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80"
+               onerror="this.src='https://placehold.co/800x600/F4EFEA/9E6B58?text=Идеальный+нюд'"
+               alt="Нюдовый маникюр с идеальным бликом" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-5">
+            <span class="text-white font-medium text-sm">Чистый маникюр и идеальные блики</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden bg-studio-soft border border-studio-border h-72 sm:h-80 group relative">
+          <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80"
+               onerror="this.src='https://placehold.co/800x600/F4EFEA/9E6B58?text=Архитектура+бровей'"
+               alt="Оформление бровей и ламинирование ресниц" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-5">
+            <span class="text-white font-medium text-sm">Естественная архитектура бровей и ресниц</span>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-1 rounded-3xl overflow-hidden bg-studio-soft border border-studio-border h-72 sm:h-80 group relative">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80"
+               onerror="this.src='https://placehold.co/800x600/F4EFEA/9E6B58?text=LPG+и+SPA+уход'"
+               alt="Уход за телом и LPG-массаж" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-5">
+            <span class="text-white font-medium text-sm">LPG-массаж лица и тела для тонуса</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КАК НАС НАЙТИ И ЗАПИСЬ ==================== -->
+  <section id="contacts" class="py-16 sm:py-24 bg-studio-bg border-t border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white border border-studio-border rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-aesthetic">
+
+        <!-- Левая колонка: Контакты -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-studio-accentDark bg-studio-accentLight px-3.5 py-1.5 rounded-full mb-4">
+              ★ 5.0 на Яндекс Картах · 🐾 Pet-friendly
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-studio-ink mb-6">Ждём вас в By Adylova Aika</h2>
+
+            <div class="space-y-5 mb-8">
+              <!-- Адрес -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-studio-bg border border-studio-border flex items-center justify-center text-studio-accentDark shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-studio-muted mb-0.5">Адрес студии</div>
+                  <div class="text-base sm:text-lg font-bold text-studio-ink">г. Москва, р-н Внуково, ул. Анны Ахматовой, 11к1, подъезд 7</div>
+                  <div class="text-sm text-studio-accentDark font-medium mt-0.5">600 м от м. Рассказовка (5–7 минут пешком)</div>
+                </div>
+              </div>
+
+              <!-- График работы -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-studio-bg border border-studio-border flex items-center justify-center text-studio-accentDark shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-studio-muted mb-0.5">Режим работы</div>
+                  <div class="text-base sm:text-lg font-bold text-studio-ink">Ежедневно с 10:00 до 22:00</div>
+                  <div class="text-xs text-studio-muted mt-0.5">Онлайн-запись открыта круглосуточно</div>
+                </div>
+              </div>
+
+              <!-- Телефон и WhatsApp -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-studio-bg border border-studio-border flex items-center justify-center text-studio-accentDark shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-studio-muted mb-0.5">Телефон и WhatsApp</div>
+                  <a href="tel:+79015541326" class="text-lg sm:text-xl font-bold text-studio-ink hover:text-studio-accentDark transition-colors">
+                    +7 (901) 554-13-26
+                  </a>
+                  <div class="text-xs text-studio-muted mt-0.5">Администратор ответит на вопросы и подберет окошко</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Кнопки связи и маршрута -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="openBookingModal()"
+                      class="inline-flex items-center justify-center gap-2 bg-studio-accentDark hover:bg-studio-ink text-white font-semibold py-4 px-5 rounded-2xl transition-all">
+                <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                <span>Записаться онлайн</span>
+              </button>
+              <a href="https://wa.me/79015541326?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D1%8E%20By%20Adylova%20Aika"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 px-5 rounded-2xl transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Написать в WhatsApp</span>
+              </a>
+            </div>
+            <a href="https://yandex.ru/maps/?pt=37.332375,55.634627&z=18&l=map" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 bg-studio-bg hover:bg-studio-soft text-studio-ink border border-studio-border font-semibold py-3.5 px-5 rounded-2xl transition-all">
+              <i data-lucide="navigation" class="w-4 h-4 text-studio-accentDark"></i>
+              <span>Построить маршрут в Яндекс Картах</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Интерактивный виджет Яндекс Карт с точными координатами -->
+        <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[450px] bg-studio-soft border-t lg:border-t-0 lg:border-l border-studio-border">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=37.332375%2C55.634627&z=17&pt=37.332375%2C55.634627%2Cpm2rdm"
+            class="w-full h-full absolute inset-0 border-0"
+            loading="lazy"
+            title="Яндекс Карта: By Adylova Aika, ул. Анны Ахматовой, 11к1, подъезд 7">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+  <footer class="bg-studio-bg border-t border-studio-border py-10 pb-24 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-studio-muted">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-xl font-bold text-studio-ink">By Adylova Aika</span>
+        <span>·</span>
+        <span>Студия красоты и ногтевого сервиса</span>
+      </div>
+      <div class="text-center sm:text-right">
+        Москва, ул. Анны Ахматовой, 11к1, подъезд 7 · +7 (901) 554-13-26
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ (МОБИЛЬНЫЕ) ==================== -->
+  <div class="fixed bottom-4 left-4 right-4 z-40 md:hidden flex items-center gap-2.5 bg-white/95 backdrop-blur-md p-2 rounded-2xl border border-studio-border shadow-aesthetic">
+    <button onclick="openBookingModal()"
+            class="flex-1 inline-flex items-center justify-center gap-2 bg-studio-accentDark text-white font-semibold text-sm py-3 rounded-xl">
+      <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+      <span>Записаться онлайн</span>
+    </button>
+    <a href="https://wa.me/79015541326" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+       class="inline-flex items-center justify-center bg-emerald-600 text-white p-3 rounded-xl">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ОНЛАЙН-ЗАПИСИ ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white border border-studio-border rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+      <button onclick="closeBookingModal()" aria-label="Закрыть" class="absolute top-5 right-5 p-2 rounded-xl text-studio-muted hover:text-studio-ink hover:bg-studio-bg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 text-xs font-bold text-studio-accentDark bg-studio-accentLight px-3 py-1 rounded-full mb-3">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Быстрая запись · Рассказовка
+      </div>
+      <h3 class="font-serif text-3xl font-bold text-studio-ink mb-1">Запись в студию</h3>
+      <p class="text-sm text-studio-muted mb-5">ул. Анны Ахматовой, 11к1, подъезд 7 · Ежедневно 10:00 – 22:00</p>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <!-- Выбор услуги -->
+        <div>
+          <label for="service-select" class="block text-xs font-bold text-studio-ink mb-1.5">Выберите услугу</label>
+          <select id="service-select"
+                  class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-border text-sm font-medium text-studio-ink focus:outline-none focus:border-studio-accentDark">
+            <optgroup label="Ногтевой сервис">
+              <option value="Классический женский маникюр с покрытием (2 000 – 3 000 ₽)">Классический женский маникюр с покрытием — 2 000 – 3 000 ₽</option>
+              <option value="Наращивание ногтей (с выравниванием) (4 500 ₽)">Наращивание ногтей (с выравниванием) — 4 500 ₽</option>
+              <option value="Коррекция нарощенных ногтей (3 200 ₽)">Коррекция нарощенных ногтей — 3 200 ₽</option>
+              <option value="Укрепление ногтей системой IBX (600 ₽)">Укрепление ногтей системой IBX — 600 ₽</option>
+              <option value="Гелевое укрепление (доп. услуга) (500 ₽)">Гелевое укрепление (доп. услуга) — 500 ₽</option>
+              <option value="Акриловое укрепление (доп. услуга) (350 ₽)">Акриловое укрепление (доп. услуга) — 350 ₽</option>
+              <option value="SPA-уход для рук (скраб, парафин) (500 ₽)">SPA-уход для рук (скраб, парафин) — 500 ₽</option>
+              <option value="Втирка / Арт-дизайн (от 100 до 500 ₽)">Втирка / Арт-дизайн — от 100 до 500 ₽</option>
+              <option value="Ремонт 1 ногтя (100 ₽)">Ремонт 1 ногтя — 100 ₽</option>
+            </optgroup>
+            <optgroup label="Брови и ресницы">
+              <option value="Окрашивание бровей (краска / хна) (700 ₽)">Окрашивание бровей (краска / хна) — 700 ₽</option>
+              <option value="Архитектура и коррекция бровей (800 ₽)">Архитектура и коррекция бровей — 800 ₽</option>
+              <option value="Долговременная укладка бровей (1 800 ₽)">Долговременная укладка бровей — 1 800 ₽</option>
+              <option value="Ламинирование ресниц (2 200 ₽)">Ламинирование ресниц — 2 200 ₽</option>
+            </optgroup>
+            <optgroup label="LPG-массаж и тело">
+              <option value="LPG-массаж тела (коррекция фигуры, липолиз) (2 200 ₽)">LPG-массаж тела (коррекция фигуры, липолиз) — 2 200 ₽</option>
+              <option value="LPG-массаж лица (лифтинг и тонус кожи) (2 500 ₽)">LPG-массаж лица (лифтинг и тонус кожи) — 2 500 ₽</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Дата и время -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="booking-date" class="block text-xs font-bold text-studio-ink mb-1.5">Желаемая дата</label>
+            <input type="date" id="booking-date"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-border text-sm text-studio-ink focus:outline-none focus:border-studio-accentDark" />
+          </div>
+          <div>
+            <label for="booking-time" class="block text-xs font-bold text-studio-ink mb-1.5">Удобное время</label>
+            <select id="booking-time"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-border text-sm text-studio-ink focus:outline-none focus:border-studio-accentDark">
+              <option value="Утро (10:00 – 13:00)">Утро (10:00 – 13:00)</option>
+              <option value="День (13:00 – 17:00)" selected>День (13:00 – 17:00)</option>
+              <option value="Вечер (17:00 – 22:00)">Вечер (17:00 – 22:00)</option>
+              <option value="Ближайшее свободное окно">Ближайшее свободное окно</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Ваше имя -->
+        <div>
+          <label for="client-name" class="block text-xs font-bold text-studio-ink mb-1.5">Ваше имя</label>
+          <input type="text" id="client-name" placeholder="Например, Екатерина"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-border text-sm text-studio-ink focus:outline-none focus:border-studio-accentDark" />
+        </div>
+
+        <!-- Чекбокс Pet-friendly -->
+        <label class="flex items-center gap-2.5 text-xs text-studio-muted cursor-pointer select-none pt-1">
+          <input type="checkbox" id="with-pet" class="rounded border-studio-border text-studio-accentDark focus:ring-studio-accent" />
+          <span>🐾 Приду с питомцем (студия Pet-friendly)</span>
+        </label>
+
+        <!-- Кнопки отправки -->
+        <div class="pt-2 space-y-2.5">
+          <button type="button" onclick="sendBookingToWhatsApp()"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-4 px-5 rounded-2xl shadow-subtle transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Отправить запись в WhatsApp</span>
+          </button>
+
+          <a href="https://by-adylova-aika.clients.site/" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 bg-studio-bg hover:bg-studio-soft text-studio-ink border border-studio-border font-semibold text-xs sm:text-sm py-3.5 px-5 rounded-2xl transition-all">
+            <span>Выбрать мастера в онлайн-расписании (clients.site)</span>
+            <i data-lucide="external-link" class="w-4 h-4 text-studio-accentDark"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТЫ ==================== -->
+  <script>
+    lucide.createIcons();
+
+    // Установка минимальной даты (сегодня) в поле даты
+    const dateInput = document.getElementById('booking-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.value = today;
+      dateInput.min = today;
+    }
+
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Переключение вкладок прайс-листа
+    const tabs = document.querySelectorAll('.price-tab');
+    const panels = document.querySelectorAll('.price-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Сброс активных стилей
+        tabs.forEach(t => {
+          t.classList.remove('bg-studio-ink', 'text-white', 'shadow-subtle');
+          t.classList.add('bg-studio-soft', 'text-studio-ink', 'border', 'border-studio-border');
+        });
+        // Активация нажатой вкладки
+        tab.classList.remove('bg-studio-soft', 'text-studio-ink', 'border', 'border-studio-border');
+        tab.classList.add('bg-studio-ink', 'text-white', 'shadow-subtle');
+
+        const targetId = 'tab-' + tab.getAttribute('data-tab');
+        panels.forEach(panel => {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Модальное окно записи
+    const bookingModal = document.getElementById('booking-modal');
+    const serviceSelect = document.getElementById('service-select');
+
+    function openBookingModal(serviceName = '', priceText = '') {
+      if (serviceName) {
+        const targetText = priceText ? `${serviceName} (${priceText})` : serviceName;
+        // Ищем подходящий option
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].value.includes(serviceName)) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Формирование и отправка заявки в WhatsApp студии
+    function sendBookingToWhatsApp() {
+      const selectedService = serviceSelect.value;
+      const dateVal = document.getElementById('booking-date').value;
+      const timeVal = document.getElementById('booking-time').value;
+      const clientName = document.getElementById('client-name').value.trim() || 'Не указано';
+      const withPet = document.getElementById('with-pet').checked;
+
+      let formattedDate = dateVal;
+      if (dateVal && dateVal.includes('-')) {
+        const parts = dateVal.split('-');
+        formattedDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
+      }
+
+      let message = `Здравствуйте! Хочу записаться в студию «By Adylova Aika»:\n`;
+      message += `• Услуга: ${selectedService}\n`;
+      message += `• Дата: ${formattedDate || 'Ближайшая'}\n`;
+      message += `• Время: ${timeVal}\n`;
+      message += `• Имя: ${clientName}`;
+      if (withPet) {
+        message += `\n• Примечание: 🐾 Буду с питомцем`;
+      }
+
+      const waUrl = `https://wa.me/79015541326?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Закрытие по клику на фон или Escape
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+  </script>
+</body>
+</html>
